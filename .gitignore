@@ -1,0 +1,17 @@
+# Credenciais -- NUNCA commitar
+docker/config-cloud.yaml
+*.env
+.env
+
+# Dados locais do cluster
+docker/data/
+
+# Backups gerados durante edição manual
+*.bak
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Configuração local do Bob (contém paths absolutos da máquina de quem testou)
+.bob/

@@ -1,0 +1,23 @@
+# Config usada pelo container mcp-confluent (roda DENTRO da rede kafka-net).
+# Por isso os hostnames são os nomes de serviço do compose (kafka1, kafka2, kafka3,
+# schema-registry) e não localhost/portas mapeadas para o host.
+
+connections:
+  local:
+    type: direct
+    kafka:
+      bootstrap_servers: "kafka1:9092,kafka2:9092,kafka3:9092"
+    schema_registry:
+      endpoint: "http://schema-registry:8081"
+
+server:
+  http:
+    port: 3000
+    host: "0.0.0.0"
+  auth:
+    disabled: true
+  transports:
+    - http   # porta interna do container -- mapeada para 3001 no host via docker-compose
+
+# Kafka Connect (Debezium) e Flink locais NÃO aparecem aqui: as tools de connect/flink
+# do mcp-confluent só funcionam contra Confluent Cloud. Isso é esperado -- ver nota no roteiro.

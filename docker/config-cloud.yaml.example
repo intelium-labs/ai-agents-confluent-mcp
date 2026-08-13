@@ -1,0 +1,38 @@
+# Copie este arquivo para config-cloud.yaml (fora do controle de versão --
+# já está no .gitignore) e preencha com suas credenciais reais.
+#
+# NUNCA faça commit de config-cloud.yaml preenchido.
+
+connections:
+  ccloud:
+    type: direct
+
+    # --- Kafka: API Keys > cluster, no console do Confluent Cloud ---
+    kafka:
+      bootstrap_servers: "<seu-bootstrap-server>:9092"
+      auth:
+        type: api_key
+        key: "<KAFKA_API_KEY>"
+        secret: "<KAFKA_API_SECRET>"
+
+    # --- Schema Registry: Environment > Stream Governance API ---
+    schema_registry:
+      endpoint: "https://<seu-sr-endpoint>"
+      auth:
+        type: api_key
+        key: "<SR_API_KEY>"
+        secret: "<SR_API_SECRET>"
+
+    # --- Opcional: habilita list-environments, list-clusters, etc. ---
+    # Precisa de uma Cloud API key com escopo "Cloud resource management"
+    # (organização), diferente das chaves de cluster acima.
+    confluent_cloud:
+      auth:
+        type: api_key
+        key: "<CLOUD_API_KEY>"
+        secret: "<CLOUD_API_SECRET>"
+
+# Nota: nos testes feitos, list-compute-pools (Flink) e list-connectors
+# (Connect) funcionaram usando só as credenciais acima -- sem precisar de
+# blocos "flink:" ou "connect:" adicionais. Não testamos as operações de
+# escrita dessas categorias (create-flink-statement, create-connector).
