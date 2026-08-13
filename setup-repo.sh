@@ -45,13 +45,30 @@ fi
 
 echo ""
 echo "== 3. Commit =="
-git commit -m "Add lab: AI Agents + Confluent MCP (IBM Bob)"
+if git diff --cached --quiet; then
+  echo "Nada novo para commitar (working tree já está limpo). Seguindo para o push..."
+else
+  git commit -m "Add lab: AI Agents + Confluent MCP (IBM Bob)"
+fi
 
 echo ""
 echo "== 4. Criando e enviando para o GitHub =="
 if command -v gh &> /dev/null; then
-  echo "gh CLI encontrado -- criando repositório e enviando..."
-  gh repo create "${ORG}/${REPO_NAME}" --public --source=. --push
+  if git remote get-url origin &> /dev/null; then
+    echo "Remote 'origin' já configurado ($(git remote get-url origin)) -- pulando criação, indo direto pro push."
+    git branch -M main
+    git push -u origin main
+  else
+    echo "gh CLI encontrado -- criando repositório e enviando..."
+    if gh repo view "${ORG}/${REPO_NAME}" &> /dev/null; then
+      echo "Repositório ${ORG}/${REPO_NAME} já existe no GitHub -- conectando e enviando..."
+      git remote add origin "https://github.com/${ORG}/${REPO_NAME}.git"
+      git branch -M main
+      git push -u origin main
+    else
+      gh repo create "${ORG}/${REPO_NAME}" --public --source=. --push
+    fi
+  fi
 else
   echo "gh CLI não encontrado. Crie o repositório manualmente em:"
   echo "  https://github.com/organizations/${ORG}/repositories/new"
